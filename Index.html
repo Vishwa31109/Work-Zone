@@ -23,8 +23,8 @@
                     <a href="#stories">Success Stories</a>
                 </nav>
                 <div class="auth-buttons">
-                    <button class="btn btn-secondary" onclick="showLogin()">Sign in</button>
-                    <button class="btn btn-primary" onclick="showRegister()">Post employer</button>
+                    <button class="btn btn-secondary" type="button" data-open-modal="loginModal">Sign in</button>
+                    <button class="btn btn-primary" type="button" data-open-modal="registerModal">Post employer</button>
                 </div>
             </div>
         </div>
@@ -53,7 +53,7 @@
                         <option value="bangalore">Bangalore</option>
                         <option value="remote">Remote</option>
                     </select>
-                    <button class="btn btn-primary search-btn" onclick="performSearch()">Search</button>
+                    <button class="btn btn-primary search-btn" type="button" data-search>Search</button>
                 </div>
 
                 <div class="quick-tags">
@@ -83,7 +83,7 @@
                     <p class="panel-label">Featured today</p>
                     <h3>Remote Graphic Design</h3>
                     <p>Perfect for creators who love flexible deadlines and premium clients.</p>
-                    <button class="btn btn-primary">Apply now</button>
+                    <button class="btn btn-primary" type="button" data-apply-job="Graphic Designer">Apply now</button>
                 </div>
                 <div class="panel-card">
                     <p class="panel-label">New this week</p>
@@ -133,7 +133,7 @@
                         <span>₹1,500/day</span>
                         <span>Flexible</span>
                     </div>
-                    <button class="btn btn-secondary small">Apply now</button>
+                    <button class="btn btn-secondary small" type="button" data-apply-job="Freelance Painter">Apply now</button>
                 </article>
 
                 <article class="job-card" data-category="delivery" data-location="delhi" data-type="part-time">
@@ -148,7 +148,7 @@
                         <span>₹18,000/mo</span>
                         <span>Part-time</span>
                     </div>
-                    <button class="btn btn-secondary small">Apply now</button>
+                    <button class="btn btn-secondary small" type="button" data-apply-job="Delivery Driver">Apply now</button>
                 </article>
 
                 <article class="job-card" data-category="service" data-location="bangalore" data-type="full-time">
@@ -163,7 +163,7 @@
                         <span>₹22,000/mo</span>
                         <span>Full-time</span>
                     </div>
-                    <button class="btn btn-secondary small">Apply now</button>
+                    <button class="btn btn-secondary small" type="button" data-apply-job="House Cleaner">Apply now</button>
                 </article>
 
                 <article class="job-card" data-category="service" data-location="pune" data-type="weekend">
@@ -178,7 +178,7 @@
                         <span>₹800/event</span>
                         <span>Weekend</span>
                     </div>
-                    <button class="btn btn-secondary small">Apply now</button>
+                    <button class="btn btn-secondary small" type="button" data-apply-job="Event Staff">Apply now</button>
                 </article>
 
                 <article class="job-card" data-category="care" data-location="chennai" data-type="seasonal">
@@ -193,7 +193,7 @@
                         <span>₹1,200/day</span>
                         <span>Seasonal</span>
                     </div>
-                    <button class="btn btn-secondary small">Apply now</button>
+                    <button class="btn btn-secondary small" type="button" data-apply-job="Gardener">Apply now</button>
                 </article>
 
                 <article class="job-card" data-category="care" data-location="hyderabad" data-type="flexible">
@@ -208,7 +208,7 @@
                         <span>₹400/visit</span>
                         <span>Flexible</span>
                     </div>
-                    <button class="btn btn-secondary small">Apply now</button>
+                    <button class="btn btn-secondary small" type="button" data-apply-job="Pet Sitter">Apply now</button>
                 </article>
 
                 <article class="job-card" data-category="service" data-location="kolkata" data-type="full-time">
@@ -223,7 +223,7 @@
                         <span>₹20,000/mo</span>
                         <span>Full-time</span>
                     </div>
-                    <button class="btn btn-secondary small">Apply now</button>
+                    <button class="btn btn-secondary small" type="button" data-apply-job="Waiter/Waitress">Apply now</button>
                 </article>
 
                 <article class="job-card" data-category="creative" data-location="remote" data-type="freelance">
@@ -238,10 +238,11 @@
                         <span>₹2,000/project</span>
                         <span>Freelance</span>
                     </div>
-                    <button class="btn btn-secondary small">Apply now</button>
+                    <button class="btn btn-secondary small" type="button" data-apply-job="Graphic Designer">Apply now</button>
                 </article>
             </div>
 
+            <p id="applicationMessage" class="form-message" role="status" aria-live="polite"></p>
             <p id="noResults" class="no-results">No jobs found matching your filters yet.</p>
         </div>
     </section>
@@ -373,10 +374,10 @@
     </footer>
 
     <div id="loginModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeLogin()">&times;</span>
-            <h2>Sign In</h2>
-            <form class="auth-form">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <button class="close" type="button" aria-label="Close sign-in dialog" data-close-modal>&times;</button>
+            <h2 id="loginTitle">Sign In</h2>
+            <form class="auth-form" data-auth-form="login">
                 <div class="form-group">
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email" required>
@@ -386,16 +387,17 @@
                     <input type="password" id="password" name="password" required>
                 </div>
                 <button type="submit" class="btn btn-primary">Sign In</button>
+                <p class="form-message" role="status" aria-live="polite"></p>
             </form>
-            <p class="auth-link">Don't have an account? <a href="#" onclick="showRegister()">Sign up</a></p>
+            <p class="auth-link">Don't have an account? <a href="#" data-open-modal="registerModal">Sign up</a></p>
         </div>
     </div>
 
     <div id="registerModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeRegister()">&times;</span>
-            <h2>Create Account</h2>
-            <form class="auth-form">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+            <button class="close" type="button" aria-label="Close registration dialog" data-close-modal>&times;</button>
+            <h2 id="registerTitle">Create Account</h2>
+            <form class="auth-form" data-auth-form="register">
                 <div class="form-group">
                     <label for="regName">Full Name</label>
                     <input type="text" id="regName" name="name" required>
@@ -409,85 +411,12 @@
                     <input type="password" id="regPassword" name="password" required>
                 </div>
                 <button type="submit" class="btn btn-primary">Create Account</button>
+                <p class="form-message" role="status" aria-live="polite"></p>
             </form>
-            <p class="auth-link">Already have an account? <a href="#" onclick="showLogin()">Sign in</a></p>
+            <p class="auth-link">Already have an account? <a href="#" data-open-modal="loginModal">Sign in</a></p>
         </div>
     </div>
 
-    <script>
-        function showLogin() {
-            document.getElementById('loginModal').style.display = 'flex';
-        }
-
-        function closeLogin() {
-            document.getElementById('loginModal').style.display = 'none';
-        }
-
-        function showRegister() {
-            document.getElementById('registerModal').style.display = 'flex';
-        }
-
-        function closeRegister() {
-            document.getElementById('registerModal').style.display = 'none';
-        }
-
-        window.onclick = function(event) {
-            const loginModal = document.getElementById('loginModal');
-            const registerModal = document.getElementById('registerModal');
-            if (event.target === loginModal) {
-                loginModal.style.display = 'none';
-            }
-            if (event.target === registerModal) {
-                registerModal.style.display = 'none';
-            }
-        }
-
-        function performSearch() {
-            const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            const category = document.getElementById('categoryFilter').value;
-            const location = document.getElementById('locationFilter').value;
-            const cards = document.querySelectorAll('.job-card');
-            let hasResults = false;
-
-            cards.forEach(card => {
-                const text = card.textContent.toLowerCase();
-                const cardCategory = card.getAttribute('data-category');
-                const cardLocation = card.getAttribute('data-location');
-                const matchesQuery = query === '' || text.includes(query);
-                const matchesCategory = category === 'all' || cardCategory === category;
-                const matchesLocation = location === 'all' || cardLocation === location;
-
-                const shouldShow = matchesQuery && matchesCategory && matchesLocation;
-                card.style.display = shouldShow ? 'block' : 'none';
-                if (shouldShow) {
-                    hasResults = true;
-                }
-            });
-
-            const noResults = document.getElementById('noResults');
-            noResults.style.display = hasResults ? 'none' : 'block';
-            document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        document.querySelectorAll('.chip').forEach(chip => {
-            chip.addEventListener('click', () => {
-                document.querySelectorAll('.chip').forEach(item => item.classList.remove('active'));
-                chip.classList.add('active');
-                const filter = chip.getAttribute('data-filter');
-                document.getElementById('categoryFilter').value = filter;
-                performSearch();
-            });
-        });
-
-        document.getElementById('searchInput').addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                performSearch();
-            }
-        });
-
-        document.getElementById('categoryFilter').addEventListener('change', performSearch);
-        document.getElementById('locationFilter').addEventListener('change', performSearch);
-        performSearch();
-    </script>
+    <script src="script.js" defer></script>
 </body>
 </html>

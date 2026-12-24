@@ -693,6 +693,10 @@ img {
     font-size: 1.6rem;
     cursor: pointer;
     color: #8c9eb5;
+    background: none;
+    border: 0;
+    padding: 0;
+    line-height: 1;
 }
 
 .auth-form {
@@ -728,6 +732,12 @@ img {
     margin-top: 14px;
     text-align: center;
     color: var(--muted);
+}
+
+.form-message {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
 .auth-link a {
